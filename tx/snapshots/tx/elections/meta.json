@@ -2,28 +2,32 @@
   "state": "TX",
   "page_type": "elections",
   "requested_url": "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
-  "final_url": "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
+  "final_url": "https://www.sos.texas.gov/elections/important-election-dates",
   "redirect_chain": [
-    "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml"
+    "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml",
+    "https://www.sos.texas.gov/elections/important-election-dates"
   ],
-  "http_status": 405,
-  "content_type": "text/html\ntext/html; charset=UTF-8",
-  "render_mode": "headless",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "render_mode": "plain",
   "external": false,
-  "fetched_at": "2026-11-30T21:10:42Z",
-  "html_sha256": "9b8cc37198fca44e58df375e09d2d03f61a6127145db6d70fb1c4ee630dbb501",
-  "text_sha256": "1e937dab267c1ddbbabd96c355f82e725a29a24aeed9743d74a1a263840d23bc",
-  "byte_size": 4632,
-  "title": "Let's confirm you are human",
+  "fetched_at": "2026-12-02T05:40:24Z",
+  "html_sha256": "1efc566f355a95859e987c30c2c6d12b139ca014b8fd9c799b62ad93953cfefe",
+  "text_sha256": "6f3376e528a27ddcb0c7185f4f9d4348520f45288e740c60c14f5b21628fbdc5",
+  "byte_size": 113117,
+  "title": "Important Election Dates | Texas SOS website",
   "noncitizen_voting": {
     "present": false,
     "terms": [],
     "count": 0
   },
   "uocava": {
-    "present": false,
-    "terms": [],
-    "count": 0
+    "present": true,
+    "terms": [
+      "uocava_form",
+      "military_overseas_voter"
+    ],
+    "count": 50
   },
-  "error": "bot_challenge_not_cleared: captured security-check page, not content"
+  "error": null
 }
