@@ -11,10 +11,10 @@
   "content_type": "text/html; charset=utf-8",
   "render_mode": "plain",
   "external": false,
-  "fetched_at": "2026-12-07T21:42:02Z",
-  "html_sha256": "c4b423511b4c8fb8c2fe4ad49eb60456fd95bb93d64e8ef785f872a6e63a77f4",
+  "fetched_at": "2026-12-08T20:14:56Z",
+  "html_sha256": "60b6a301c822d884b4dfa16e4dfc57c4e5f8eb8823648d95dfbd0b0d64272f9a",
   "text_sha256": "e071fe4545d3568c9bb80bf6d7ceff978c27822bc28e092ddfaa62d669f9696f",
-  "byte_size": 35175,
+  "byte_size": 35385,
   "title": "Redirect | Texas SOS website",
   "noncitizen_voting": {
     "present": false,
