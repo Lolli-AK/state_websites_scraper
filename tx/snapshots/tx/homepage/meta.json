@@ -11,9 +11,9 @@
   "content_type": "text/html; charset=utf-8",
   "render_mode": "plain",
   "external": false,
-  "fetched_at": "2026-12-09T23:20:37Z",
-  "html_sha256": "ad577f098b8589ca34f22f3598c2ef3eb0329964b010700ef50b8b71aa07dfc2",
-  "text_sha256": "8ef7d2ae39f7dc5342da2ca59ec2829c343daf70a326142f3e8f1c297c779e57",
+  "fetched_at": "2026-12-11T01:24:24Z",
+  "html_sha256": "e4860add62d0d8b14bd1b15614a42a4a5b3fae7a42e7211193905b1664bce9d3",
+  "text_sha256": "4f78c0b69c22118ee34c4c933efddec4d4e4697ba85bfa76efd0bb7d795bc712",
   "byte_size": 67745,
   "title": "Elections (landing page) | Texas SOS website",
   "noncitizen_voting": {
