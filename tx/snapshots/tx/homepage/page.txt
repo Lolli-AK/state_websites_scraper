@@ -1,9 +1,7 @@
 Elections (landing page) | Texas SOS website
 Skip to main content
-Resource Hub
-Resource Hub
-Document library
-FAQ library
+Documents
+FAQs
 Vote Texas
 (opens in a new tab)
 Subscribe
@@ -20,10 +18,8 @@ Elections
 Notary & Apostille
 Rules & Meetings
 Menu
-Resource Hub
-Resource Hub
-Document library
-FAQ library
+Documents
+FAQs
 Vote Texas
 (opens in a new tab)
 Subscribe
