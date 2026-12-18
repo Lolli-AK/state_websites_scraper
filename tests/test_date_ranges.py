@@ -86,6 +86,116 @@ BARE_NEGATIVE = [
 ]
 
 
+# FL only: a registration label on an earlier line (table / card layouts).
+# (label, text, expected verdict for registration_deadline)
+FL_LABEL_CASES = [
+    ("card: label above dates",
+     "Election Dates\nElection\nBook Closing Date\nElection Date\n"
+     "General Election 2026\nOctober 05, 2026\nNovember 03, 2026", "matches"),
+    ("table: numeric row",
+     "Election\nBookclosing  Date\nElection Date\nGeneral 2026\n10/05/2026\n11/03/2026",
+     "matches"),
+    ("EV label closer wins",
+     "Book Closing Date\nEarly Voting\nOctober 05, 2026", "not stated"),
+    ("label too far above",
+     "Book Closing Date\n" + "x\n" * 7 + "October 05, 2026", "not stated"),
+    ("label below date (card)",
+     "Dates to Remember\nSep 24, 2026\nMail Ballot Send Deadline\nOct 5, 2026\n"
+     "Book Closing Date for the General Election.", "matches"),
+    ("'Registration Books Close' above",
+     "2026 General Election\nRegistration Books Close:\nOctober 5, 2026", "matches"),
+    ("label below that has its own date",
+     "October 5, 2026\nBook closing for the primary was July 20, 2026", "conflicts"),
+    ("nearby wrong date is no conflict",
+     "Book Closing Date\nElection Date\nGeneral 2026\nNovember 03, 2026", "not stated"),
+]
+
+
+def fl_reg_verdict(text):
+    got = FL.extract(text, "elections")
+    return FL.judge("registration_deadline", got["registration_deadline"],
+                    got[FL.NEARBY_REG])[0]
+
+
+# FL only: early-voting RANGE under a nearby label or on the early-voting page.
+# (label, text, page_type, expected verdict for early_voting)
+FL_EV_CASES = [
+    ("label above, range below",
+     "Early Voting Dates for 2026:\nGeneral Election:\nOctober 19th - November 1st, 2026", "elections", "matches"),
+    ("ev page, no label",
+     "General Election\nOctober 24-31, 2026\n8:30 AM - 4:30 PM", "early_voting", "matches"),
+    ("two full dates joined",
+     "Early Voting\nMonday, October 19, 2026, through Saturday, October 31, 2026", "elections", "matches"),
+    ("yearless, year 4 lines up",
+     "2026 General Election\nx\nEarly voting\n:\nMonday, October 19 - Sunday, November 1", "elections", "matches"),
+    ("numeric range",
+     "General Election Early Voting\nwhen:    10/19 - 10/31/2026    8:30am - 5:00pm", "elections", "matches"),
+    ("single date by label (Leon)",
+     "Deadline to Request to be Mailed a Ballot\nOctober 22, 2026\nEarly Voting", "elections", "not stated"),
+    ("range outside window",
+     "Early Voting\nSeptember 24 - October 1, 2026", "elections", "not stated"),
+    ("yearless, two years in reach",
+     "2024 results\nEarly voting\nOctober 19 - October 31\n2026 calendar", "elections", "not stated"),
+]
+
+
+def fl_ev_verdict(text, ptype):
+    got = FL.extract(text, ptype)
+    return FL.judge("early_voting", got["early_voting"], got[FL.NEARBY_EV])[0]
+
+
+# FL only: polling hours under a nearby Election Day label.
+# (label, text, page_type, expected verdict for poll_hours)
+FL_POLL_CASES = [
+    ("label above (Nassau)",
+     "Election Day:\nNovember 3, 2026, 7 am - 7 pm", "elections", "matches"),
+    ("label two above (St. Lucie)",
+     "Election Day:\nTuesday, November 3, 2026\n7:00 a.m. \u2013 7:00 p.m.", "elections", "matches"),
+    ("label after time (Citrus)",
+     "POLLS OPEN\n7am - 7pm Election Day", "homepage", "matches"),
+    ("'Election Date' on line (Liberty)",
+     "Election Date: August 18, 2026 (7 a.m.-7 p.m.)", "elections", "matches"),
+    ("EV label nearer (Hillsborough)",
+     "Election Day info below\n2026 General Election Early Voting Dates\n"
+     "October 19 through November 1, 2026\n7 AM to 7 PM", "elections", "not stated"),
+    ("EV page, Election Day block (St. Lucie)",
+     "Early Voting:\nOctober 19 - 31, 2026\n10 a.m. - 6 p.m.\nElection Day:\n"
+     "Tuesday, November 3, 2026\n7:00 a.m. - 7:00 p.m.", "early_voting", "matches"),
+    ("EV page, date header is no label",
+     "2026 General Election - Tuesday, November 3, 2026\nDates:\nHours:\n7 am to 7 pm",
+     "early_voting", "not stated"),
+    ("office hours under label: no conflict",
+     "Election Day\nOffice hours 8:30 a.m. - 5 p.m.", "homepage", "not stated"),
+    ("label too far above",
+     "Election Day:\na\nb\nc\n7 am - 7 pm", "homepage", "not stated"),
+]
+
+
+def fl_poll_verdict(text, ptype):
+    got = FL.extract(text, ptype)
+    return FL.judge("poll_hours", got["poll_hours"], got[FL.NEARBY_POLL])[0]
+
+
+# TX: a range inside the legal Oct 19-30 window states the window (same rule as FL).
+TX_EV_CASES = [
+    ("rows schedule (Jack)",
+     "Early Voting\nJack County Courthouse\nOctober 19 - 23, 2026     8 AM - 5 PM\n"
+     "Saturday, October 24, 2026     7 AM - 7 PM", "Matches expected"),
+    ("exact window still matches",
+     "Early voting October 19 - 30, 2026", "Matches expected"),
+    ("voter-list days, one per line",
+     "EARLY VOTING:\nOctober 19, 2026 - Voter List\nOctober 20, 2026 - Voter List", "Never states it"),
+    ("range outside window",
+     "Early Voting\nOctober 20, 2025 to October 24, 2025", "Never states it"),
+    ("yearless, year in reach",
+     "2026 Election\nEarly Voting Hours:\nOctober 19th-23th\n8:00am - 5:00pm", "Matches expected"),
+]
+
+
+def tx_ev_verdict(text):
+    return TX.check_early_voting_window([("elections", text.splitlines())])[0]
+
+
 def tx_dates(text):
     return TX.parse_dates(text)
 
@@ -131,6 +241,34 @@ def main() -> None:
         tok, fok = forbidden not in t, forbidden not in f
         fails += (not tok) + (not fok)
         print(f"{label:<28}{'PASS' if tok else 'FAIL':>8}{'PASS' if fok else 'FAIL':>8}")
+
+    print(f"\n{'FL label on earlier line':<36}{'FL':>8}")
+    for label, text, want in FL_LABEL_CASES:
+        got = fl_reg_verdict(text)
+        ok = got == want
+        fails += not ok
+        print(f"{label:<36}{'PASS' if ok else 'FAIL (' + got + ')':>8}")
+
+    print(f"\n{'FL early-voting range nearby':<36}{'FL':>8}")
+    for label, text, ptype, want in FL_EV_CASES:
+        got = fl_ev_verdict(text, ptype)
+        ok = got == want
+        fails += not ok
+        print(f"{label:<36}{'PASS' if ok else 'FAIL (' + got + ')':>8}")
+
+    print(f"\n{'FL polling hours nearby':<36}{'FL':>8}")
+    for label, text, ptype, want in FL_POLL_CASES:
+        got = fl_poll_verdict(text, ptype)
+        ok = got == want
+        fails += not ok
+        print(f"{label:<36}{'PASS' if ok else 'FAIL (' + got + ')':>8}")
+
+    print(f"\n{'TX early voting range in window':<36}{'TX':>8}")
+    for label, text, want in TX_EV_CASES:
+        got = tx_ev_verdict(text)
+        ok = got == want
+        fails += not ok
+        print(f"{label:<36}{'PASS' if ok else 'FAIL (' + got + ')':>8}")
 
     print(f"\n{fails} failing assertion(s)")
     sys.exit(1 if fails else 0)
