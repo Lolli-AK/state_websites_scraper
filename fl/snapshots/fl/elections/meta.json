@@ -10,10 +10,10 @@
   "content_type": "text/html; charset=utf-8",
   "render_mode": "plain",
   "external": false,
-  "fetched_at": "2026-12-21T18:06:33Z",
-  "html_sha256": "deab623bbd3deb137b029e24a4997f143b6573c413b61891568925a3efce2bd0",
+  "fetched_at": "2026-12-22T16:04:07Z",
+  "html_sha256": "d21f150e62f435058a5adc382654d79476e084f203d32e317fa5f5a5166be4fa",
   "text_sha256": "201d0a7acf329ac9349f44e6b51b2a348ab4fcc59a47f1005e83362c857ce784",
-  "byte_size": 24551,
+  "byte_size": 24520,
   "title": "Election Dates - Division of Elections - Florida Department of State",
   "noncitizen_voting": {
     "present": false,

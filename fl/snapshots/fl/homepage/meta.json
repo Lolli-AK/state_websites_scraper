@@ -10,10 +10,10 @@
   "content_type": "text/html; charset=utf-8",
   "render_mode": "plain",
   "external": false,
-  "fetched_at": "2026-12-21T18:06:33Z",
-  "html_sha256": "aaf235a9402140178b3812d3d6d8b9d4903c22d42cfc97590526c53560f50c9c",
+  "fetched_at": "2026-12-22T16:04:07Z",
+  "html_sha256": "ed46aa95ecb0a4ce6de5b6a2303da3b348ced0a6100164ce37bd7fc264ecf7e5",
   "text_sha256": "160225fe84716a394efc27134e59e3b16bc2846d0cb71c02a6955118adf535e9",
-  "byte_size": 26607,
+  "byte_size": 26576,
   "title": "Division of Elections - Florida Department of State",
   "noncitizen_voting": {
     "present": false,

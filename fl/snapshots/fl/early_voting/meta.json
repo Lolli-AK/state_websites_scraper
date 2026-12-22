@@ -11,10 +11,10 @@
   "content_type": "text/html; charset=utf-8",
   "render_mode": "plain",
   "external": false,
-  "fetched_at": "2026-12-21T18:06:33Z",
-  "html_sha256": "e7453a216703d73f33e8f7319766a265a3fec9e144668ad143e0d1845f47fe39",
+  "fetched_at": "2026-12-22T16:04:07Z",
+  "html_sha256": "c37d0a5154aedf47ae8ecde8fdf95fe5afba84cbc555d9bfe5bfd2d69e9f30a1",
   "text_sha256": "5bc8a5f2f4ac30b9c71bca7b0393b102b17bf2bf8d339c1b1ed9a6bb5148f49c",
-  "byte_size": 22736,
+  "byte_size": 22705,
   "title": "Early Voting and Secure Ballot Intake Stations - Division of Elections - Florida Department of State",
   "noncitizen_voting": {
     "present": false,
